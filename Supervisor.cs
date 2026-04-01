@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HazardControlSystem
+{
+    public class Supervisor : Employee
+    {
+        public Supervisor(string name)
+            : base(name, Rank.Supervisor)
+        {
+        }
+
+        public override void SeeDanger(Employee reporter)
+        {
+            Console.WriteLine(Name + " received a danger report from " + reporter.Name + ".");
+
+            foreach (Employee subordinate in Subordinates)
+            {
+                subordinate.FixIt();
+            }
+
+            if (Head != null)
+            {
+                Head.SeeDanger(this);
+            }
+        }
+    }
+}
